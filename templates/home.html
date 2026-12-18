@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title%}Home{% endblock title %} {% block body %}
+<h1>Home Page</h1>
+<h1>{{title}}</h1>
+<table>
+  <tr>
+    <th>S.N.</th>
+    <th>Name</th>
+    <th>Age</th>
+  </tr>
+  {% for person in persons %}
+  <tr>
+    <td>{{ forloop.counter }}</td>
+    <td>{{ person.name }}</td>
+    <td>
+      {% if person.age < 15 %} Minor {% elif person.age < 50 %} Adult {% else %}
+      Old Age {% endif %} {{ person.age }}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock body %}

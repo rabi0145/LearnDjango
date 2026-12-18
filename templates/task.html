@@ -1,0 +1,53 @@
+{% extends "base.html" %} 
+{% block title%}List all task{% endblock%} 
+{% block body %}
+<h1>List of all tasks</h1>
+<h2>Total no of tasks: {{all}}</h2>
+<h4>Completed tasks: {{complete}}</h4>
+<h4>Incomplete tasks: {{incomplete}}</h4>
+<div class="container">
+  <table class="table">
+    <thead>
+      <tr>
+        <th scope="col">#</th>
+        <th scope="col">title</th>
+        <th scope="col">description</th>
+        <th scope="col">time</th>
+        <th scope="col">is_completed</th>
+        <th scope="col">Action</th>
+        <th scope="col">Edit</th>
+      </tr>
+    </thead>
+    <tbody>
+        {% for task in tasks %}
+      <tr>
+        <th scope="row">{{task.id}}</th>
+        <td>{{task.title}}</td>
+        <td>{{task.description}}</td>
+        <td>{{task.time}}</td>
+        <td>
+            {% if task.is_completed %}
+            <span class="text-success">
+                Completed
+            </span>
+            {% else %}
+            <span class="text-danger">
+                Pending
+            </span>
+            {% endif %}
+        </td>
+        <td>
+            <a href="/task/{{task.pk}}/" class="btn btn-success">Mark</a>     
+        </td>
+        <td>
+            <a href="/task/{{task.pk}}/edit" class="btn btn-primary">Edit</a>     
+        </td>
+        <td>
+            <a href="/task/{{task.pk}}/delete/" class="btn btn-danger">Delete</a>     
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock body%}
