@@ -6,3 +6,6 @@ class Todolist(models.Model):
     description = models.TextField()
     is_completed = models.BooleanField(default = False)
     time = models.CharField(max_length = 10)
+
+    def __str__(self):
+        return f"Title - {self.title}"
